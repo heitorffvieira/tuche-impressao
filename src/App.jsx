@@ -5,6 +5,23 @@ import { Header, About, Services, Portfolio, Diffs, Audience, Process, CTA, Inst
 import { StoreReveal } from './sections/StoreReveal';
 gsap.registerPlugin(ScrollTrigger);
 
+function revealBatch(selector, distance) {
+  gsap.set(selector, { autoAlpha: 0, y: distance, rotateX: 2, transformPerspective: 800 });
+  ScrollTrigger.batch(selector, {
+    start: 'top 89%',
+    once: true,
+    onEnter: (elements) => gsap.to(elements, {
+      autoAlpha: 1,
+      y: 0,
+      rotateX: 0,
+      duration: 0.75,
+      stagger: 0.09,
+      ease: 'power3.out',
+      overwrite: true,
+    }),
+  });
+}
+
 export default function App() {
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
@@ -104,25 +121,7 @@ export default function App() {
         });
       });
 
-      const revealBatch = (selector, distance = 26) => {
-        gsap.set(selector, { autoAlpha: 0, y: distance, rotateX: 2, transformPerspective: 800 });
-        ScrollTrigger.batch(selector, {
-          start: 'top 89%',
-          once: true,
-          onEnter: (elements) => gsap.to(elements, {
-            autoAlpha: 1,
-            y: 0,
-            rotateX: 0,
-            duration: 0.75,
-            stagger: 0.09,
-            ease: 'power3.out',
-            overwrite: true,
-          }),
-        });
-      };
-
       revealBatch('.svc', 34);
-      revealBatch('.gal li', 28);
       revealBatch('.diffs li', 24);
       revealBatch('.steps li', 24);
       revealBatch('.aud dl > div', 24);
@@ -148,6 +147,9 @@ export default function App() {
         headerDirection?.kill();
         header?.classList.remove('is-solid');
       };
+    });
+    mm.add('(prefers-reduced-motion: no-preference) and (width > 700px)', () => {
+      revealBatch('.gal li', 28);
     });
     mm.add('(prefers-reduced-motion: reduce)', () => {
       const reveal = document.querySelector('.store-reveal');

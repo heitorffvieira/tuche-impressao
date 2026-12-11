@@ -87,17 +87,25 @@ export function Services() {
 
 export function Portfolio() {
   const [cat, setCat] = useState('Todos'); const [open, setOpen] = useState(null); const ref = useRef(null);
+  const galleryRef = useRef(null);
   const cats = ['Todos', ...new Set(PORTFOLIO.map((p) => p.cat))];
   const items = PORTFOLIO.filter((p) => cat === 'Todos' || p.cat === cat);
   useEffect(() => { const d = ref.current; if (!d) return; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]);
+
+  function selectCategory(category) {
+    if (category === cat) return;
+    galleryRef.current.scrollLeft = 0;
+    setCat(category);
+  }
+
   return (
     <section id="portfolio" className="sec">
       <div className="wrap">
         <h2>Ideias que saíram do papel.</h2>
         <div className="filters" role="group" aria-label="Filtrar por categoria">
-          {cats.map((c) => <button key={c} className={c === cat ? 'on' : ''} aria-pressed={c === cat} onClick={() => setCat(c)}>{c}</button>)}
+          {cats.map((c) => <button key={c} className={c === cat ? 'on' : ''} aria-pressed={c === cat} onClick={() => selectCategory(c)}>{c}</button>)}
         </div>
-        <ul className="gal">
+        <ul ref={galleryRef} className="gal">
           {items.map((p) => (
             <li key={p.id}>
               <button onClick={() => setOpen(p)} aria-label={`Ampliar: ${p.title}`} aria-describedby={`categoria-${p.id}`}>

@@ -90,6 +90,23 @@ h2.scroll-title.is-in::after{transform:scaleX(1)}
 .gal span{position:absolute;inset:auto 0 0;padding:2.4rem 1rem .9rem;color:#fff;text-align:left;font-weight:600;background:linear-gradient(transparent,#000c);opacity:0;transform:translateY(8px);transition:.3s}
 .gal span small{display:block;margin-top:.25rem;font-size:.85em;font-weight:500}
 .gal button:hover span,.gal button:focus-visible span{opacity:1;transform:none}
+@media(max-width:700px){
+ .gal{
+  columns:auto;
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  padding-bottom:8px;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:thin;
+ }
+ .gal li{flex:0 0 min(83%,340px);margin:0;scroll-snap-align:start}
+ .gal li:last-child{scroll-snap-align:end}
+ .gal li:only-child{flex-basis:min(100%,340px);scroll-snap-align:start}
+ .gal img{aspect-ratio:3/4;object-fit:cover}
+ .gal span{opacity:1;transform:none}
+ .gal button:focus-visible{outline-offset:-4px}
+}
 @media(hover:none){.gal span{opacity:1;transform:none}}
 .more{margin-top:1.4rem;color:var(--steel)}.more a{color:var(--red);font-weight:600}
 .lb{border:0;padding:0;background:none;max-width:min(92vw,1100px);max-height:92vh;margin:auto;overflow:visible}.lb::backdrop{background:#000d}
