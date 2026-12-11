@@ -11,7 +11,6 @@ export default function App() {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const reveal = document.querySelector('.store-reveal');
       const header = document.querySelector('.hdr');
-      let introTitleVisible = false;
       if (reveal) {
         const interior = reveal.querySelector('.store-reveal__interior');
         const entry = reveal.querySelector('.store-reveal__entry');
@@ -24,6 +23,9 @@ export default function App() {
         gsap.set(interior, { scale: 1, transformOrigin: '28% 53%', clipPath: 'inset(0% 0% 0% 0%)' });
         gsap.set(copy, { autoAlpha: 0, y: 22 });
         gsap.timeline({
+          onUpdate() {
+            header?.classList.toggle('is-solid', this.time() >= this.labels.title);
+          },
           scrollTrigger: {
             id: 'store-reveal',
             trigger: reveal,
@@ -61,20 +63,13 @@ export default function App() {
           }, 1.02)
           .to(entry, { autoAlpha: 0, duration: 0.12, ease: 'none' }, 1.86)
           .to(copy, { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.32 }, 1.82)
+          .addLabel('title', 1.88)
           .from('.store-reveal__line', {
             yPercent: 110,
             duration: 0.32,
             stagger: 0.1,
             ease: 'power3.out',
-            onComplete: () => {
-              introTitleVisible = true;
-              header?.classList.add('is-solid');
-            },
-            onReverseComplete: () => {
-              introTitleVisible = false;
-              header?.classList.remove('is-solid');
-            },
-          }, 1.88);
+          }, 'title');
       }
       let headerDirection;
       if (header) {
@@ -89,8 +84,6 @@ export default function App() {
           start: 0,
           end: 'max',
           onUpdate: (self) => {
-            const pastIntro = !introTrigger?.isActive && self.scroll() > (introTrigger?.end || 0);
-            header.classList.toggle('is-solid', introTitleVisible || pastIntro);
             const shouldHide = !introTrigger?.isActive && self.scroll() > 80 && self.direction === 1;
             if (shouldHide === hidden) return;
             hidden = shouldHide;
@@ -98,7 +91,6 @@ export default function App() {
           },
           onLeaveBack: showHeader,
         });
-        header.classList.remove('is-solid');
       }
       gsap.utils.toArray('main .sec h2, main .cta h2').forEach((heading) => {
         heading.classList.add('scroll-title');
@@ -152,16 +144,21 @@ export default function App() {
       gsap.utils.toArray('[data-par]').forEach((el) => {
         gsap.fromTo(el, { yPercent: -6, scale: 1.12 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el.parentElement, scrub: true } });
       });
-      return () => headerDirection?.kill();
+      return () => {
+        headerDirection?.kill();
+        header?.classList.remove('is-solid');
+      };
     });
     mm.add('(prefers-reduced-motion: reduce)', () => {
       const reveal = document.querySelector('.store-reveal');
       if (!reveal) return;
-      document.querySelector('.hdr')?.classList.add('is-solid');
+      const header = document.querySelector('.hdr');
+      header?.classList.add('is-solid');
       gsap.set(reveal, { display: 'block' });
       gsap.set('.store-reveal__facade', { scale: 1 });
       gsap.set(['.store-reveal__entry', '.store-reveal__interior', '.store-reveal__prompt'], { display: 'none' });
       gsap.set('.store-reveal__copy', { autoAlpha: 1, y: 0 });
+      return () => header?.classList.remove('is-solid');
     });
     return () => mm.revert();
   }, []);

@@ -99,8 +99,12 @@ export function Portfolio() {
         </div>
         <ul className="gal">
           {items.map((p) => (
-            <li key={p.id}><button onClick={() => setOpen(p)} aria-label={`Ampliar: ${p.title}`}>
-              <img src={p.src} alt={p.alt} loading="lazy" /><span>{p.title}</span></button></li>
+            <li key={p.id}>
+              <button onClick={() => setOpen(p)} aria-label={`Ampliar: ${p.title}`} aria-describedby={`categoria-${p.id}`}>
+                <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" />
+                <span>{p.title}<small id={`categoria-${p.id}`}>{p.cat}</small></span>
+              </button>
+            </li>
           ))}
         </ul>
         <p className="more">Mais projetos no nosso Instagram. <a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer">{COMPANY.instagramHandle}</a></p>
