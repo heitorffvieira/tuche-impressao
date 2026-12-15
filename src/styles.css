@@ -639,6 +639,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .brand--footer img { width: 108px; }
 .footer__intro p { margin-top: 11px; }
 .footer__base { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-top: 28px; padding: 15px 56px 0 0; border-top: 1px solid #ffffff36; color: var(--light-muted); }
+.footer__legal { display: flex; flex-wrap: wrap; gap: 3px 23px; }
+.footer__legal a { color: var(--white); text-underline-offset: .23em; }
 .ink-marks { display: inline-flex; gap: 4px; }
 .ink-marks i { width: 11px; height: 11px; background: #30c9e1; }
 .ink-marks i:nth-child(2) { background: #ff72a7; }

@@ -241,7 +241,13 @@ export function Footer({ home, year }) {
             <InstagramLink>{COMPANY.instagramHandle}</InstagramLink>
           </div>
         </div>
-        <div className="footer__base"><small>© {year} {COMPANY.name}</small><InkMarks /></div>
+        <div className="footer__base">
+          <div className="footer__legal">
+            <small>© {year} {COMPANY.name}</small>
+            <small>Desenvolvido por <a href="https://www.instagram.com/crystallcode/" target="_blank" rel="noopener noreferrer">Crystal Code</a></small>
+          </div>
+          <InkMarks />
+        </div>
       </div>
     </footer>
   );
