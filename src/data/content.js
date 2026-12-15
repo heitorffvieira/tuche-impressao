@@ -3,63 +3,106 @@ import entrada from '../assets/entrada_tuche.webp';
 import galpao2 from '../assets/galpao_tuche_2.webp';
 import galpao from '../assets/galpao_tuche.webp';
 import fachada from '../assets/fachada_tuche.webp';
-import honda from '../assets/projetos/honda-gloria-motos.jpeg';
-import reiDaSopa from '../assets/projetos/rei-da-sopa.jpeg';
-import postoRyo from '../assets/projetos/posto-ryo.jpeg';
-import cajueiro from '../assets/projetos/cajueiro-park.jpeg';
-import atena from '../assets/projetos/atena-centro-automotivo.jpeg';
-import supermoda from '../assets/projetos/supermoda-calcados.jpeg';
-import entrelacos from '../assets/projetos/entrelacos.jpeg';
-import casaDeCarnes from '../assets/projetos/casa-de-carnes-j-carlos.jpeg';
-import onibusItabaiana from '../assets/projetos/onibus-itabaiana.jpeg';
 
 export const IMG = { interno, entrada, galpao2, galpao, fachada };
 
-// Apenas serviços confirmados (Facebook oficial + fotos da sede).
+const photos = import.meta.glob('../assets/projetos/*.webp', { eager: true, import: 'default' });
+
 export const SERVICES = [
-  { id: 'grande-formato', name: 'Impressão em grandes formatos', img: interno, alt: 'Setor de criação da Tuchê com estações de design',
-    text: 'Impressão em alta resolução para peças que precisam ser vistas de longe. Nosso setor de criação cuida da arte junto com você.' },
-  { id: 'fachadas', name: 'Fachadas em geral', img: fachada, alt: 'Fachada da sede da Tuchê Impressão em Itabaiana',
-    text: 'Fachadas que deixam o negócio reconhecível da rua. Do projeto à instalação, com a identidade da marca.' },
-  { id: 'acm', name: 'Material em ACM', img: galpao2, alt: 'Painéis de ACM sobre bancadas no galpão de produção da Tuchê',
-    text: 'Painéis e placas em ACM, material resistente e de acabamento limpo para uso externo e interno.' },
-  { id: 'plotagem', name: 'Plotagens em geral', img: galpao, alt: 'Van recebendo adesivação no galpão da Tuchê',
-    text: 'Adesivação e plotagem em superfícies diversas, incluindo veículos, como na van que aparece sendo aplicada em nosso galpão.' },
+  { id: 'fachadas', name: 'Fachadas comerciais', short: 'Fachadas', project: 'honda-gloria-motos',
+    text: 'Identifique seu negócio da rua com uma fachada que aplica as cores, o nome e os elementos da sua marca.' },
+  { id: 'grande-formato', name: 'Impressão em grandes formatos', short: 'Grandes formatos', img: interno,
+    alt: 'Estações de design no setor de criação da Tuchê', width: 1360, height: 612,
+    text: 'Dê escala à sua arte para peças publicitárias, vitrines e campanhas que precisam ser vistas de longe.' },
+  { id: 'acm', name: 'Painéis e placas em ACM', short: 'ACM', img: galpao2,
+    alt: 'Bancadas e painéis no galpão de produção da Tuchê', width: 1360, height: 612,
+    text: 'Use painéis e placas de alumínio composto para revestir, identificar e dar acabamento a áreas internas e externas.' },
+  { id: 'plotagem', name: 'Plotagem e adesivação', short: 'Plotagem', project: 'onibus-itabaiana',
+    text: 'Aplique sua identidade em veículos, vitrines e outras superfícies com adesivos preparados para cada aplicação.' },
 ];
-export const PORTFOLIO = [
-  { id: 'honda-gloria-motos', cat: 'Fachadas', title: 'Fachada da Honda Glória Motos', src: honda, width: 1176, height: 1600,
-    alt: 'Concessionária de esquina com faixa vermelha e logotipos da Honda nas duas frentes' },
-  { id: 'rei-da-sopa', cat: 'Letreiros', title: 'Letreiro luminoso do Rei da Sopa', src: reiDaSopa, width: 1190, height: 1600,
-    alt: 'Letreiro branco iluminado com uma coroa amarela sobre a entrada do restaurante à noite' },
-  { id: 'posto-ryo', cat: 'Sinalização', title: 'Sinalização do Posto RYO', src: postoRyo, width: 1208, height: 1600,
-    alt: 'Cobertura das bombas do posto com painéis azuis e verdes e logotipos RYO' },
-  { id: 'cajueiro-park', cat: 'Sinalização', title: 'Totem do Cajueiro Park', src: cajueiro, width: 1230, height: 1600,
-    alt: 'Totem branco com letras azuis na vertical e mascote do parque perto da base' },
-  { id: 'atena-centro-automotivo', cat: 'Fachadas', title: 'Fachada do Centro Automotivo Atena', src: atena, width: 1196, height: 1600,
-    alt: 'Fachada azul com letras brancas e placas circulares que identificam os serviços automotivos' },
-  { id: 'supermoda-calcados', cat: 'Fachadas', title: 'Fachada da Supermoda Calçados', src: supermoda, width: 1206, height: 1600,
-    alt: 'Fachada branca de loja com o nome Supermoda Calçados em letras azuis em relevo' },
-  { id: 'entrelacos', cat: 'Fachadas', title: 'Fachada da Entrelaços', src: entrelacos, width: 1192, height: 1600,
-    alt: 'Fachada branca com o logotipo da Entrelaços e réguas verticais roxas, turquesa e amarelas' },
-  { id: 'casa-de-carnes-j-carlos', cat: 'Letreiros', title: 'Letreiro da Casa de Carnes J. Carlos', src: casaDeCarnes, width: 1204, height: 1600,
-    alt: 'Placa preta em relevo com o nome J. Carlos e o desenho de um boi em destaque' },
-  { id: 'onibus-itabaiana', cat: 'Plotagem', title: 'Plotagem do ônibus do Itabaiana', src: onibusItabaiana, width: 1202, height: 1600,
-    alt: 'Ônibus azul, vermelho e branco com o escudo da Associação Olímpica de Itabaiana na lateral' },
+
+const projects = [
+  { id: 'honda-gloria-motos', cat: 'Fachadas', name: 'Honda Glória Motos', title: 'Fachada da Honda Glória Motos',
+    service: 'fachadas', width: 1176, height: 1600, position: '50% 45%',
+    alt: 'Concessionária de esquina com faixa vermelha e logotipos da Honda nas duas frentes',
+    need: 'Identificar uma concessionária com visibilidade por duas ruas.',
+    solution: 'Uma faixa vermelha contorna a esquina e recebe a assinatura Honda em ambas as frentes.',
+    result: 'A identidade visual acompanha a geometria do prédio e marca os dois lados da fachada.' },
+  { id: 'casa-de-carnes-j-carlos', cat: 'Letreiros', name: 'Casa de Carnes J. Carlos', title: 'Letreiro da Casa de Carnes J. Carlos',
+    service: 'fachadas', width: 1204, height: 1600, position: '50% 44%',
+    alt: 'Placa preta em relevo com o nome J. Carlos e o desenho de um boi em destaque',
+    need: 'Identificar a casa de carnes na entrada.',
+    solution: 'Um letreiro escuro com nome e símbolo em destaque, cercado por um contorno luminoso.',
+    result: 'O contraste realça o nome e a silhueta da placa sobre a entrada.' },
+  { id: 'entrelacos', cat: 'Fachadas', name: 'Entrelaços', title: 'Fachada da Entrelaços',
+    service: 'fachadas', width: 1192, height: 1600, position: '50% 44%',
+    alt: 'Fachada branca da Entrelaços com réguas verticais roxas, turquesa e amarelas',
+    need: 'Aplicar a identidade colorida da marca à fachada.',
+    solution: 'Réguas verticais em várias cores compõem um painel ao lado do nome aplicado sobre fundo branco.',
+    result: 'A composição conserva a leitura do logotipo e usa a cor para destacar o volume do imóvel.' },
+  { id: 'posto-ryo', cat: 'Sinalização', name: 'Posto RYO', title: 'Sinalização do Posto RYO',
+    service: 'acm', width: 1208, height: 1600, position: '50% 45%',
+    alt: 'Cobertura das bombas do posto com painéis azuis e verdes e logotipos RYO',
+    need: 'Dar visibilidade à marca na cobertura da área de abastecimento.',
+    solution: 'Painéis azuis e verdes repetem a marca em faces diferentes da cobertura.',
+    result: 'A sinalização contorna a estrutura e mantém a identidade visível de mais de um ângulo.' },
+  { id: 'onibus-itabaiana', cat: 'Plotagem', name: 'Associação Olímpica de Itabaiana', title: 'Plotagem do ônibus do Itabaiana',
+    service: 'plotagem', width: 1202, height: 1600, position: '50% 47%',
+    alt: 'Ônibus azul, vermelho e branco com o escudo da Associação Olímpica de Itabaiana na lateral',
+    need: 'Levar a identidade do clube para o ônibus.',
+    solution: 'Plotagem em azul, vermelho e branco com o escudo em escala ampliada.',
+    result: 'O conjunto destaca o escudo e integra as cores do clube à carroceria.' },
+  { id: 'rei-da-sopa', cat: 'Letreiros', name: 'Rei da Sopa', title: 'Letreiro luminoso do Rei da Sopa',
+    service: 'fachadas', width: 1190, height: 1600, position: '50% 46%',
+    alt: 'Letreiro branco iluminado com uma coroa amarela sobre a entrada do restaurante à noite',
+    need: 'Identificar o restaurante também durante a noite.',
+    solution: 'Um letreiro luminoso combina o nome em branco com a coroa amarela sobre a entrada.',
+    result: 'A iluminação mantém o nome e o símbolo legíveis sobre o fundo escuro.' },
+  { id: 'cajueiro-park', cat: 'Sinalização', name: 'Cajueiro Park', title: 'Totem do Cajueiro Park',
+    service: 'acm', width: 1230, height: 1600, position: '50% 52%',
+    alt: 'Totem branco com letras azuis na vertical e mascote do parque perto da base',
+    need: 'Identificar o parque no acesso externo.',
+    solution: 'O nome ocupa a face vertical do totem, com as cores da marca e o mascote junto à base.',
+    result: 'O formato eleva a identificação do parque acima dos elementos mais baixos do entorno.' },
+  { id: 'atena-centro-automotivo', cat: 'Fachadas', name: 'Centro Automotivo Atena', title: 'Fachada do Centro Automotivo Atena',
+    service: 'fachadas', width: 1196, height: 1600, position: '50% 35%',
+    alt: 'Fachada azul com letras brancas e placas circulares que identificam os serviços automotivos',
+    need: 'Identificar o centro automotivo e orientar sobre os serviços na entrada.',
+    solution: 'Letras brancas sobre fundo azul identificam a empresa, acompanhadas por pictogramas na lateral.',
+    result: 'A fachada dá destaque ao nome e deixa as informações complementares próximas ao acesso.' },
+  { id: 'supermoda-calcados', cat: 'Fachadas', name: 'Supermoda Calçados', title: 'Fachada da Supermoda Calçados',
+    service: 'fachadas', width: 1206, height: 1600, position: '50% 41%',
+    alt: 'Fachada branca de loja com o nome Supermoda Calçados em letras azuis em relevo',
+    need: 'Identificar a loja acima da vitrine.',
+    solution: 'O nome em letras azuis em relevo se destaca sobre a superfície branca.',
+    result: 'O alto contraste separa a leitura do letreiro do movimento da vitrine.' },
 ];
-export const INSTAGRAM_POSTS = []; // preencher com imagens reais das publicações (src, alt, href)
-export const DIFFS = [
-  ['Tudo no mesmo endereço', 'Atendimento, criação e produção funcionam na mesma sede, em Itabaiana.'],
-  ['Setor de criação próprio', 'Estações de design na própria loja para ajustar a arte antes de imprimir.'],
-  ['Estrutura para grandes formatos', 'Galpão amplo com bancadas de trabalho, espaço para painéis e adesivação de veículos.'],
-  ['Várias soluções, um só contato', 'Impressão, fachadas, ACM e plotagem com a mesma equipe.'],
-];
-export const AUDIENCES = [
-  ['Lojas e comércios', 'Fachada, placas em ACM e adesivação de vitrines.'],
-  ['Empresas e marcas', 'Plotagem de veículos e peças de comunicação visual padronizadas.'],
-  ['Eventos e campanhas', 'Impressão em grandes formatos para sinalizar e chamar atenção.'],
-  ['Profissionais e pessoas físicas', 'Projetos personalizados, do pedido simples à ideia que ainda precisa de forma.'],
-];
+
+export const PORTFOLIO = projects.map((project) => {
+  const base = `../assets/projetos/${project.id}`;
+  const src = photos[`${base}.webp`];
+  return {
+    ...project,
+    src,
+    preview: photos[`${base}-480.webp`],
+    srcSet: `${photos[`${base}-480.webp`]} 480w, ${photos[`${base}-800.webp`]} 800w, ${src} ${project.width}w`,
+  };
+});
+
+export const INSTAGRAM_POSTS = [];
+
 export const STEPS = [
-  'Você entra em contato', 'Conta o material ou serviço desejado', 'Envia referências, medidas ou arquivos',
-  'A equipe avalia a solicitação', 'Você recebe o orçamento', 'Aprovado, o serviço segue para produção',
+  { title: 'Conte o que você precisa', text: 'Envie a ideia, o local de aplicação, as medidas aproximadas e suas referências.' },
+  { title: 'Alinhe os detalhes', text: 'A equipe avalia a aplicação, conversa com você sobre a arte e prepara o orçamento.' },
+  { title: 'Aprove para produzir', text: 'Com o orçamento aprovado, o projeto segue para produção. Quando houver instalação, combine a execução com a equipe.' },
 ];
+
+export const FAQ = [
+  ['Quais serviços a Tuchê oferece?', 'A Tuchê faz impressão em grandes formatos para comunicação visual e materiais publicitários, fachadas comerciais, painéis e placas em ACM e plotagem. O portfólio também mostra aplicações em letreiros, totens e sinalização.'],
+  ['Como faço para pedir um orçamento?', 'Selecione o serviço no formulário e informe o que já souber sobre medidas, quantidade e local de aplicação. Ao continuar, o site monta uma mensagem para você revisar e enviar pelo canal indicado.'],
+  ['Posso pedir orçamento sem ter a arte pronta?', 'Sim. Envie sua ideia ou referências. A Tuchê tem um setor de criação que pode avaliar o que precisa ser preparado antes da produção.'],
+  ['O que é ACM?', 'ACM é um painel de alumínio composto. Pode ser usado em revestimentos, placas e fachadas. Informe onde a peça será instalada para que a equipe avalie a aplicação.'],
+  ['Onde fica a Tuchê Impressão?', 'A sede fica na Rua Francisco Bragança, 1402, no bairro Bananeiras, em Itabaiana, Sergipe. Para entregas ou instalações em outras cidades, consulte a equipe ao pedir o orçamento.'],
+];
+
+export const projectPath = (id) => `/projetos/${id}/`;

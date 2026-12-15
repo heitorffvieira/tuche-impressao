@@ -1,32 +1,34 @@
-import { MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { IMG } from '../data/content';
-import { Quote } from '../components/ui';
+
+const views = [
+  { src: IMG.galpao2, title: 'Galpão de produção', alt: 'Galpão da Tuchê com bancadas, painéis e estrutura metálica', width: 1360, height: 612 },
+  { src: IMG.interno, title: 'Atendimento e criação', alt: 'Estações de design e balcão de atendimento na sede da Tuchê', width: 1360, height: 612 },
+  { src: IMG.fachada, title: 'Fachada da sede', alt: 'Sede da Tuchê com fachada branca e vermelha em Itabaiana', width: 1231, height: 1020 },
+  { src: IMG.galpao, title: 'Aplicação no galpão', alt: 'Veículo em processo de adesivação no galpão da Tuchê', width: 574, height: 1020 },
+];
 
 export function StoreReveal() {
+  const [index, setIndex] = useState(0);
+  const view = views[index];
+
+  function move(direction) {
+    setIndex((current) => (current + direction + views.length) % views.length);
+  }
+
   return (
-    <section id="inicio" className="store-reveal" aria-label="Conheça a Tuchê Impressão">
-      <div className="store-reveal__stage">
-        <img className="store-reveal__facade" src={IMG.fachada} alt="" loading="eager" fetchPriority="low" decoding="async" />
-        <img className="store-reveal__entry" src={IMG.entrada} alt="" loading="eager" decoding="async" />
-        <img className="store-reveal__interior" src={IMG.galpao2} alt="" loading="eager" fetchPriority="high" decoding="async" />
-        <div className="store-reveal__shade" />
-        <p className="store-reveal__prompt">Role para sair do galpão <span aria-hidden="true">↓</span></p>
-        <div className="store-reveal__copy">
-          <h1 aria-label="Sua ideia ganha forma. Sua marca ganha destaque.">
-            {['Sua ideia ganha forma.', 'Sua marca ganha destaque.'].map((line, i) => (
-              <span className="store-reveal__line-wrap" key={line} aria-hidden="true">
-                <span className={`store-reveal__line${i ? ' is-red' : ''}`}>{line}</span>
-              </span>
-            ))}
-          </h1>
-          <p className="store-reveal__lead">Impressão e comunicação visual para transformar projetos em experiências que chamam atenção.</p>
-          <div className="store-reveal__actions">
-            <a className="btn solid" href="#servicos">Conheça nossos serviços</a>
-            <Quote variant="line light">Solicite um orçamento</Quote>
-          </div>
-          <p className="store-reveal__location"><MapPin size={16} aria-hidden="true" /> Itabaiana, Sergipe · Impressão em grandes formatos, fachadas, ACM e plotagens</p>
-        </div>
+    <figure className="store">
+      <div className="store__media reveal-media" data-scroll-reveal>
+        <img key={view.src} src={view.src} alt={view.alt} width={view.width} height={view.height} loading="lazy" decoding="async" />
       </div>
-    </section>
+      <figcaption className="store__caption">
+        <span aria-live="polite">{view.title} <span className="store__count"> · {index + 1} de {views.length}</span></span>
+        <div className="photo-controls">
+          <button type="button" aria-label="Foto anterior da sede" onClick={() => move(-1)}><ArrowLeft size={18} /></button>
+          <button type="button" aria-label="Próxima foto da sede" onClick={() => move(1)}><ArrowRight size={18} /></button>
+        </div>
+      </figcaption>
+    </figure>
   );
 }

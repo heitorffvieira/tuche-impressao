@@ -1,26 +1,49 @@
-import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Phone, MapPin, Instagram, MessageCircle, ArrowUpRight } from 'lucide-react';
-import { COMPANY, addressLine, mapsLink, hasWhatsApp, quoteLink } from '../config/company';
-import { IMG, SERVICES, PORTFOLIO, INSTAGRAM_POSTS, DIFFS, AUDIENCES, STEPS } from '../data/content';
-import { Quote, Marks, CMYK } from '../components/ui';
-import logo from '../assets/logo_tuche.png';
+import { useRef, useState } from 'react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Building2, Layers3, MapPin, Menu, MessageCircle, Phone, Plus, Printer, Truck, X } from 'lucide-react';
+import { addressLine, COMPANY, hasWhatsApp, mapsLink, telephoneLink, whatsappLink } from '../config/company';
+import { FAQ, IMG, INSTAGRAM_POSTS, PORTFOLIO, projectPath, SERVICES, STEPS } from '../data/content';
+import { InkMarks, InstagramLink, Label, Logo, ProjectImage, Quote } from '../components/ui';
+import { StoreReveal } from './StoreReveal';
+import fachada640 from '../assets/fachada_tuche-640.webp';
+import fachada960 from '../assets/fachada_tuche-960.webp';
 
-const NAV = [['Início', '#inicio'], ['Sobre', '#sobre'], ['Serviços', '#servicos'], ['Portfólio', '#portfolio'], ['Diferenciais', '#diferenciais'], ['Contato', '#contato']];
-const Logo = () => <img className="logo" src={logo} alt="Tuchê Impressão" width="176" height="58" />;
+const navigation = [
+  ['Serviços', '#servicos'],
+  ['Projetos', '#portfolio'],
+  ['Sobre a Tuchê', '#sobre'],
+  ['Contato', '#contato'],
+];
 
-export function Header() {
+const serviceIcons = { fachadas: Building2, 'grande-formato': Printer, acm: Layers3, plotagem: Truck };
+
+export function Header({ home }) {
   const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  const root = home ? '' : '/';
+
+  function close() {
+    setOpen(false);
+  }
+
+  function handleEscape(event) {
+    if (open && event.key === 'Escape') {
+      close();
+      toggle.current.focus();
+    }
+  }
+
   return (
-    <header className="hdr">
-      <div className="wrap hdr-in">
-        <a href="#inicio" aria-label="Tuchê Impressão, ir ao início"><Logo /></a>
-        <nav id="nav" className={open ? 'open' : ''} aria-label="Principal">
-          {NAV.map(([t, h]) => <a key={h} href={h} onClick={() => setOpen(false)}>{t}</a>)}
-          <Quote className="nav-cta">Solicitar orçamento</Quote>
-        </nav>
-        <button className="burger" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
+    <header className="header" onKeyDown={handleEscape}>
+      <div className="container header__bar">
+        <Logo href={`${root}#inicio`} />
+        <button ref={toggle} className="header__toggle" type="button" aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={open} aria-controls="navegacao" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
         </button>
+        <nav id="navegacao" className={open ? 'header__nav is-open' : 'header__nav'} aria-label="Navegação principal">
+          {navigation.map(([name, id]) => <a key={id} href={root + id} onClick={close}>{name}</a>)}
+          <Quote className="header__quote" onClick={close} />
+        </nav>
       </div>
     </header>
   );
@@ -28,23 +51,75 @@ export function Header() {
 
 export function Hero() {
   return (
-    <section id="inicio" className="wrap hero">
-      <div>
-        <h1 aria-label="Sua ideia ganha forma. Sua marca ganha destaque.">
-          {['Sua ideia', 'ganha forma.', 'Sua marca', 'ganha destaque.'].map((l, i) => (
-            <span className="ln-w" key={l} aria-hidden="true"><span className={`ln ${i > 1 ? 'red' : ''}`}>{l}</span></span>
-          ))}
-        </h1>
-        <p className="lead fade">Impressão e comunicação visual para transformar projetos em experiências que chamam atenção.</p>
-        <div className="row fade">
-          <a className="btn solid" href="#servicos">Conheça nossos serviços</a>
-          <Quote variant="line">Solicite um orçamento</Quote>
-        </div>
-        <p className="loc fade"><MapPin size={16} aria-hidden="true" /> Itabaiana, Sergipe · Impressão em grandes formatos, fachadas, ACM e plotagens</p>
+    <section id="inicio" className="hero" aria-labelledby="hero-title">
+      <div className="hero__photo">
+        <img src={IMG.fachada} srcSet={`${fachada640} 640w, ${fachada960} 960w, ${IMG.fachada} 1231w`}
+          sizes="(max-width: 720px) 100vw, (max-width: 980px) 72vw, 65vw"
+          alt="Fachada branca e vermelha da sede da Tuchê Impressão em Itabaiana"
+          width="1231" height="1020" decoding="async" fetchpriority="high" />
       </div>
-      <div className="frame hero-photo">
-        <Marks />
-        <img src={IMG.fachada} alt="Fachada da Tuchê Impressão em Itabaiana, com letreiro e o lema O que fazemos você vê todo dia" width="1231" height="1020" fetchpriority="high" data-par />
+      <div className="container hero__inner">
+        <div className="hero__copy">
+          <Label>Comunicação visual em Itabaiana, SE</Label>
+          <h1 id="hero-title" tabIndex={-1}>
+            <span className="hero__line">Sua marca</span>{' '}
+            <span className="hero__line">em grande</span>{' '}
+            <span className="hero__line"><em>formato.</em></span>
+          </h1>
+          <p>Impressão, fachadas, ACM e plotagem para levar a identidade da sua marca às ruas.</p>
+          <div className="hero__actions">
+            <Quote />
+            <a href="#portfolio" className="button button--ghost">Conhecer projetos <ArrowDown size={17} aria-hidden="true" /></a>
+          </div>
+        </div>
+        <a href="#contato" className="hero__feature">
+          <span><small>Nossa sede</small><strong>{COMPANY.name}</strong></span>
+          <ArrowUpRight size={19} aria-hidden="true" />
+        </a>
+        <span className="hero__register" aria-hidden="true" />
+      </div>
+    </section>
+  );
+}
+
+export function ServiceStrip() {
+  return (
+    <nav className="service-strip" aria-label="Atalhos para serviços">
+      <div className="container service-strip__inner">
+        {SERVICES.map(({ id, short }) => <a href={`#${id}`} key={id}><Plus size={16} aria-hidden="true" />{short}</a>)}
+      </div>
+    </nav>
+  );
+}
+
+export function Services() {
+  return (
+    <section id="servicos" className="section services">
+      <div className="container">
+        <div className="section-heading" data-scroll-reveal>
+          <div><Label>Soluções</Label><h2>Da ideia à aplicação.</h2></div>
+          <p>Para identificar sua loja, divulgar uma campanha ou personalizar um veículo, encontre o serviço certo para o seu projeto.</p>
+        </div>
+        <div className="service-grid">
+          {SERVICES.map((service) => {
+            const Icon = serviceIcons[service.id];
+            const project = PORTFOLIO.find(({ id }) => id === service.project);
+            return (
+              <article id={service.id} className="service" key={service.id}>
+                <div className="service__media reveal-media" data-scroll-reveal>
+                  {project ? <ProjectImage project={project} sizes="(max-width: 520px) 90vw, (max-width: 980px) 46vw, 48vw" />
+                    : <img src={service.img} alt={service.alt} width={service.width} height={service.height} loading="lazy" decoding="async" />}
+                </div>
+                <div className="service__body">
+                  <Icon size={25} strokeWidth={1.55} aria-hidden="true" />
+                  <h3>{service.name}</h3>
+                  <p>{service.text}</p>
+                  <Quote service={service.id} variant="link">Orçar este serviço</Quote>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -52,97 +127,22 @@ export function Hero() {
 
 export function About() {
   return (
-    <section id="sobre" className="sec">
-      <CMYK />
-      <div className="wrap about">
-        <div className="frame"><Marks /><img src={IMG.interno} alt="Recepção e setor de criação da Tuchê, com estações de design e bancada de atendimento" width="1360" height="612" loading="lazy" data-par /></div>
-        <div>
-          <h2>Muito além da impressão: soluções que dão vida às suas ideias.</h2>
-          <p>A Tuchê é uma empresa de comunicação visual de Itabaiana. Trabalhamos com impressão em grandes formatos, fachadas, material em ACM e plotagens, com criatividade e atenção ao que cada cliente precisa.</p>
-          <p>Quem passa pela nossa sede encontra tudo no mesmo lugar: atendimento, setor de criação e um galpão de produção. Se você tem uma ideia, a gente ajuda a dar forma a ela.</p>
-          <blockquote className="slogan">{COMPANY.slogan}</blockquote>
+    <section id="sobre" className="section about">
+      <div className="container">
+        <div className="about__grid">
+          <div className="about__copy reveal-section" data-scroll-reveal>
+            <Label>Sobre a Tuchê</Label>
+            <h2>Feito em<br />Itabaiana.</h2>
+            <p>A Tuchê Impressão é uma empresa de comunicação visual registrada desde 2014. Na sede em Itabaiana, atendimento, criação e produção funcionam no mesmo endereço.</p>
+            <blockquote>{COMPANY.slogan}</blockquote>
+          </div>
+          <StoreReveal />
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function Services() {
-  return (
-    <section id="servicos" className="sec dark">
-      <div className="wrap">
-        <h2>O que a Tuchê faz por você</h2>
-        <div className="svc-grid">
-          {SERVICES.map((s) => (
-            <article className="svc" key={s.id}>
-              <img src={s.img} alt={s.alt} loading="lazy" width="600" height="400" />
-              <div><h3>{s.name}</h3><p>{s.text}</p><Quote service={s.name} variant="line light">Pedir orçamento</Quote></div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Portfolio() {
-  const [cat, setCat] = useState('Todos'); const [open, setOpen] = useState(null); const ref = useRef(null);
-  const galleryRef = useRef(null);
-  const cats = ['Todos', ...new Set(PORTFOLIO.map((p) => p.cat))];
-  const items = PORTFOLIO.filter((p) => cat === 'Todos' || p.cat === cat);
-  useEffect(() => { const d = ref.current; if (!d) return; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]);
-
-  function selectCategory(category) {
-    if (category === cat) return;
-    galleryRef.current.scrollLeft = 0;
-    setCat(category);
-  }
-
-  return (
-    <section id="portfolio" className="sec">
-      <div className="wrap">
-        <h2>Ideias que saíram do papel.</h2>
-        <div className="filters" role="group" aria-label="Filtrar por categoria">
-          {cats.map((c) => <button key={c} className={c === cat ? 'on' : ''} aria-pressed={c === cat} onClick={() => selectCategory(c)}>{c}</button>)}
-        </div>
-        <ul ref={galleryRef} className="gal">
-          {items.map((p) => (
-            <li key={p.id}>
-              <button onClick={() => setOpen(p)} aria-label={`Ampliar: ${p.title}`} aria-describedby={`categoria-${p.id}`}>
-                <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" />
-                <span>{p.title}<small id={`categoria-${p.id}`}>{p.cat}</small></span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="more">Mais projetos no nosso Instagram. <a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer">{COMPANY.instagramHandle}</a></p>
-      </div>
-      <dialog ref={ref} className="lb" aria-label="Imagem ampliada" onClose={() => setOpen(null)} onClick={(e) => e.target === ref.current && setOpen(null)}>
-        {open && <figure><img src={open.src} alt={open.alt} /><figcaption>{open.title}</figcaption></figure>}
-        <button className="lb-x" aria-label="Fechar" onClick={() => setOpen(null)}><X /></button>
-      </dialog>
-    </section>
-  );
-}
-
-export function Diffs() {
-  return (
-    <section id="diferenciais" className="sec mist">
-      <div className="wrap">
-        <div className="frame wide"><img src={IMG.galpao2} alt="Galpão da Tuchê com bancadas vermelhas, painéis e estrutura metálica" width="1360" height="612" loading="lazy" data-par /></div>
-        <h2>Por que escolher a Tuchê</h2>
-        <ul className="diffs">{DIFFS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
-      </div>
-    </section>
-  );
-}
-
-export function Audience() {
-  return (
-    <section className="sec">
-      <div className="wrap aud">
-        <h2>Para quem são nossas soluções?</h2>
-        <dl>{AUDIENCES.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        <dl id="diferenciais" className="about__details">
+          <div><dt>Criação na própria sede</dt><dd>Estações de design para preparar ou ajustar a arte com a equipe antes de produzir.</dd></div>
+          <div><dt>Estrutura para grandes formatos</dt><dd>Galpão com bancadas para trabalhar com painéis e espaço para adesivação de veículos.</dd></div>
+          <div><dt>Materiais conforme o uso</dt><dd>A escolha leva em conta a superfície, a exposição e o acabamento desejado.</dd></div>
+        </dl>
       </div>
     </section>
   );
@@ -150,37 +150,36 @@ export function Audience() {
 
 export function Process() {
   return (
-    <section className="sec mist">
-      <div className="wrap">
-        <h2>Como pedir seu orçamento</h2>
-        <ol className="steps">{STEPS.map((s) => <li key={s}>{s}</li>)}</ol>
+    <section id="processo" className="section process">
+      <div className="container process__grid">
+        <div className="reveal-section" data-scroll-reveal>
+          <Label>Como funciona</Label>
+          <h2>Do pedido<br />à produção.</h2>
+          <Quote variant="link">Começar um projeto</Quote>
+        </div>
+        <ol>
+          {STEPS.map(({ title, text }, index) => (
+            <li key={title}><span aria-hidden="true">{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+          ))}
+        </ol>
       </div>
     </section>
   );
 }
 
-export function CTA() {
+export function Questions() {
   return (
-    <section className="cta">
-      <div className="wrap">
-        <h2>Tem um projeto em mente? Vamos tirar ele do papel.</h2>
-        <p>Conte para a Tuchê o que você precisa e encontre a solução ideal para o seu projeto.</p>
-        <Quote variant="white">{hasWhatsApp ? 'Solicitar orçamento pelo WhatsApp' : `Ligar para ${COMPANY.phone}`}</Quote>
-      </div>
-    </section>
-  );
-}
-
-export function InstagramSection() {
-  return (
-    <section className="sec">
-      <div className="wrap">
-        <h2>Acompanhe nossos trabalhos.</h2>
-        <p className="lead">Os projetos mais recentes aparecem primeiro no nosso Instagram.</p>
-        {INSTAGRAM_POSTS.length > 0 && (
-          <ul className="ig">{INSTAGRAM_POSTS.map((p) => <li key={p.href}><a href={p.href} target="_blank" rel="noopener noreferrer"><img src={p.src} alt={p.alt} loading="lazy" /></a></li>)}</ul>
-        )}
-        <a className="btn line" href={COMPANY.instagram} target="_blank" rel="noopener noreferrer"><Instagram size={18} aria-hidden="true" /> Ver {COMPANY.instagramHandle}</a>
+    <section id="perguntas" className="section faq">
+      <div className="container faq__grid">
+        <div className="reveal-section" data-scroll-reveal><Label>Antes de pedir</Label><h2>Perguntas frequentes.</h2></div>
+        <div>
+          {FAQ.map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}<Plus size={21} aria-hidden="true" /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -188,41 +187,106 @@ export function InstagramSection() {
 
 export function Contact() {
   return (
-    <section id="contato" className="sec mist">
-      <div className="wrap contact">
-        <div>
-          <h2>Venha conhecer a Tuchê</h2>
+    <section id="contato" className="section contact">
+      <div className="container contact__grid">
+        <div className="contact__copy reveal-section" data-scroll-reveal>
+          <Label>Endereço e contato</Label>
+          <h2>Visite a Tuchê.</h2>
           <address>
-            <p><MapPin size={18} aria-hidden="true" /> {addressLine}</p>
-            <p><Phone size={18} aria-hidden="true" /> <a href={`tel:${COMPANY.phoneTel}`}>{COMPANY.phone}</a></p>
-            {hasWhatsApp && <p><MessageCircle size={18} aria-hidden="true" /> <a href={quoteLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>}
-            {COMPANY.email && <p><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>}
-            {COMPANY.hours && <p>{COMPANY.hours}</p>}
-            <p><Instagram size={18} aria-hidden="true" /> <a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer">{COMPANY.instagramHandle}</a></p>
+            <p><MapPin size={20} aria-hidden="true" />{addressLine}</p>
+            <a href={telephoneLink}><Phone size={20} aria-hidden="true" />{COMPANY.phone}</a>
+            <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
           </address>
-          <a className="btn solid" href={mapsLink} target="_blank" rel="noopener noreferrer">Abrir no Google Maps <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <div className="contact__links">
+            <a className="button button--outline" href={mapsLink} target="_blank" rel="noopener noreferrer">Como chegar <ArrowUpRight size={18} /></a>
+            <InstagramLink>{COMPANY.instagramHandle}</InstagramLink>
+          </div>
         </div>
-        <figure className="frame"><Marks /><img src={IMG.entrada} alt="Entrada da Tuchê, com a placa Recepção e o número 1402" width="574" height="1020" loading="lazy" /><figcaption>Entrada pela Recepção, nº 1402.</figcaption></figure>
+        <figure className="contact__photo reveal-media" data-scroll-reveal>
+          <img src={IMG.entrada} alt="Entrada da Tuchê com a placa Recepção e o número 1402" width="574" height="1020" loading="lazy" decoding="async" />
+          <figcaption>Recepção da sede, nº 1402</figcaption>
+        </figure>
+        {INSTAGRAM_POSTS.length > 0 && (
+          <ul className="instagram-posts">{INSTAGRAM_POSTS.map(({ src, href, alt }) => (
+            <li key={href}><a href={href} target="_blank" rel="noopener noreferrer"><img src={src} alt={alt} loading="lazy" /></a></li>
+          ))}</ul>
+        )}
       </div>
     </section>
   );
 }
 
-export function Footer() {
+export function Footer({ home, year }) {
+  const root = home ? '' : '/';
+
   return (
-    <footer className="ftr">
-      <div className="wrap ftr-in">
-        <div><span className="logo-tile"><Logo /></span><p>Comunicação visual em Itabaiana: impressão em grandes formatos, fachadas, ACM e plotagens.</p></div>
-        <nav aria-label="Rodapé"><h3>Navegação</h3>{NAV.map(([t, h]) => <a key={h} href={h}>{t}</a>)}</nav>
-        <div><h3>Serviços</h3>{SERVICES.map((s) => <p key={s.id}>{s.name}</p>)}</div>
-        <div><h3>Contato</h3><p>{addressLine}</p><p><a href={`tel:${COMPANY.phoneTel}`}>{COMPANY.phone}</a></p><p><a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer">{COMPANY.instagramHandle}</a></p></div>
+    <footer className="footer">
+      <div className="container">
+        <div className="footer__grid">
+          <div className="footer__intro">
+            <Logo footer href={`${root}#inicio`} />
+            <p>Comunicação visual em Itabaiana, Sergipe.</p>
+          </div>
+          <nav aria-label="Links do rodapé">
+            <h2>Explore</h2>
+            {navigation.map(([name, id]) => <a key={id} href={root + id}>{name}</a>)}
+          </nav>
+          <div className="footer__services">
+            <h2>Serviços</h2>
+            {SERVICES.map(({ id, name }) => <a key={id} href={`${root}#${id}`}>{name}</a>)}
+          </div>
+          <div className="footer__contact">
+            <h2>Fale com a Tuchê</h2>
+            <a href={telephoneLink}>{COMPANY.phone}</a>
+            <InstagramLink>{COMPANY.instagramHandle}</InstagramLink>
+          </div>
+        </div>
+        <div className="footer__base"><small>© {year} {COMPANY.name}</small><InkMarks /></div>
       </div>
-      <p className="wrap copy">© {new Date().getFullYear()} {COMPANY.name}. Todos os direitos reservados.</p>
     </footer>
   );
 }
 
 export function FloatingQuote() {
   const Icon = hasWhatsApp ? MessageCircle : Phone;
-  return <a className="fab" href={quoteLink()} aria-label={hasWhatsApp ? 'Falar no WhatsApp' : 'Ligar para a Tuchê'} {...(hasWhatsApp ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><Icon aria-hidden="true" /></a>;
+
+  return (
+    <a className="floating-contact" href={whatsappLink()} aria-label={hasWhatsApp ? 'Falar com a Tuchê no WhatsApp' : 'Ligar para a Tuchê'}
+      target={hasWhatsApp ? '_blank' : undefined} rel={hasWhatsApp ? 'noopener noreferrer' : undefined}>
+      <Icon size={24} strokeWidth={2} aria-hidden="true" />
+    </a>
+  );
+}
+
+export function ProjectPage({ project }) {
+  const index = PORTFOLIO.indexOf(project);
+  const next = PORTFOLIO[(index + 1) % PORTFOLIO.length];
+
+  return (
+    <article className="case-page">
+      <div className="container">
+        <nav className="breadcrumbs" aria-label="Trilha de navegação">
+          <a href="/">Início</a><span aria-hidden="true">/</span><a href="/#portfolio">Projetos</a><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span>
+        </nav>
+        <div className="case-page__grid">
+          <div className="case-page__content">
+            <Label>{project.cat}</Label>
+            <h1>{project.title}</h1>
+            <dl>{[['Contexto', project.need], ['Aplicação', project.solution], ['Resultado visual', project.result]].map(([title, text]) => (
+              <div key={title}><dt>{title}</dt><dd>{text}</dd></div>
+            ))}</dl>
+            <Quote service={project.service} project={project.id}>Quero um projeto como este</Quote>
+          </div>
+          <figure className="case-page__photo">
+            <ProjectImage project={project} priority sizes="(max-width: 880px) 90vw, 47vw" />
+            <figcaption>{project.name} · {project.cat}</figcaption>
+          </figure>
+        </div>
+        <div className="case-page__links">
+          <a className="text-link" href="/#portfolio"><ArrowLeft size={19} /> Todos os projetos</a>
+          <a className="text-link" href={projectPath(next.id)}>Próximo projeto <ArrowRight size={19} /></a>
+        </div>
+      </div>
+    </article>
+  );
 }
